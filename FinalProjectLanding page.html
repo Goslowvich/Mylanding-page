@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cornelius J. Kpah | Tech Educator & Administrator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+/* GENERAL STYLES & RESETS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Define color variables for easy modification */
+    --primary-color: #2c3e50;    /* Dark Navy/Slate - for background/text */
+    --accent-color: #3498db;     /* Bright Blue - for accents/buttons */
+    --secondary-accent: #2ecc71; /* Green - for success/skills */
+    --text-light: #ecf0f1;       /* Off-white */
+    --bg-light: #ffffff;         /* White card backgrounds */
+    --bg-body: #f4f7f6;          /* Light gray body background */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-body);
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--accent-color);
+}
+
+/* ------------------------------------ */
+/* 1. TOP NAVIGATION BAR */
+/* ------------------------------------ */
+.top-nav {
+    background-color: var(--primary-color);
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.3em;
+    color: var(--text-light);
+}
+
+.nav-links a {
+    color: var(--text-light);
+    margin-left: 20px;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-accent);
+}
+
+.contact-btn {
+    background-color: var(--secondary-accent);
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: var(--primary-color) !important;
+}
+
+/* ------------------------------------ */
+/* 2. HERO HEADER SECTION */
+/* ------------------------------------ */
+.hero-header {
+    background-color: var(--primary-color);
+    padding: 100px 0;
+    color: var(--text-light);
+}
+
+.header-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text-area {
+    flex-basis: 55%;
+}
+
+.greeting-text {
+    font-size: 1.5em;
+    color: var(--secondary-accent);
+}
+
+.name-title {
+    font-size: 4.5em;
+    font-weight: 900;
+    margin: 5px 0 10px 0;
+    line-height: 1.1;
+}
+
+.tagline {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.intro-description {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+/* Buttons in Hero */
+.hero-actions .btn {
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.primary-btn {
+    background-color: var(--accent-color);
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.primary-btn:hover {
+    background-color: #2980b9;
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px solid var(--text-light);
+    color: var(--text-light);
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.secondary-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Profile Image Styling */
+.hero-image-area {
+    flex-basis: 45%;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-photo {
+    /* Using the new photo's natural aspect ratio, making it a rounded rectangle */
+    width: 350px;
+    height: 450px; 
+    object-fit: cover;
+    border-radius: 10px;
+    border: 8px solid var(--secondary-accent);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------------------ */
+/* 3. MAIN CONTENT AREA (Sections) */
+/* ------------------------------------ */
+.main-content-area {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-card {
+    background: var(--bg-light);
+    padding: 40px;
+    margin-bottom: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* Skills Section Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.skill-group h3 {
+    color: var(--secondary-accent);
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.skill-item p {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.skill-bar {
+    background-color: #ddd;
+    height: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.skill-level {
+    height: 100%;
+    background-color: var(--accent-color);
+    border-radius: 5px;
+}
+
+/* Projects Section */
+.project-listing {
+    border: 1px solid #eee;
+    padding: 25px;
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+.project-listing:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.project-listing h3 {
+    color: var(--accent-color);
+    margin-bottom: 10px;
+}
+
+.project-listing ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* Experience Section */
+.experience-timeline {
+    border-left: 3px solid var(--accent-color);
+    padding-left: 25px;
+    position: relative;
+}
+
+.experience-item {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -33px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background-color: var(--secondary-accent);
+    border-radius: 50%;
+    border: 3px solid var(--bg-light);
+}
+
+.experience-item h4 {
+    color: var(--primary-color);
+    font-size: 1.2em;
+}
+
+.experience-item .company, .experience-item .period {
+    color: #777;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+/* Contact Section */
+.contact-form-area {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.send-btn {
+    width: 100%;
+}
+
+.contact-details p {
+    margin-bottom: 15px;
+}
+
+.contact-details i {
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+
+/* ------------------------------------ */
+/* 4. FOOTER */
+/* ------------------------------------ */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+/* ------------------------------------ */
+/* 5. RESPONSIVENESS (Mobile Adjustments) */
+/* ------------------------------------ */
+
+@media (max-width: 900px) {
+    .header-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text-area {
+        order: 2;
+    }
+
+    .hero-image-area {
+        order: 1;
+        margin-bottom: 40px;
+    }
+
+    .profile-photo {
+        width: 300px;
+        height: 380px;
+    }
+
+    .name-title {
+        font-size: 3em;
+    }
+
+    .skills-grid, .contact-form-area {
+        grid-template-columns: 1fr; /* Stack columns */
+    }
+
+    .nav-links {
+        display: none; /* Hide main links for clean mobile header */
+    }
+    
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-container">
+            <span class="logo">Cornelius J. Kpah</span>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact" class="contact-btn">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-header">
+        <div class="header-content-wrapper">
+            <div class="hero-text-area">
+                <p class="greeting-text">Hi, I'm</p>
+                <h1 class="name-title">Cornelius J. Kpah</h1>
+                <p class="tagline">A Dynamic and Seasoned Administrator & Tech Educator</p>
+                <p class="intro-description">
+                    I leverage four years of experience in the educational sector, combining technical proficiency in hardware administration with a commitment to fostering engaging and supportive learning environments. Let's connect to create something amazing!
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="bt-n primary-btn">Contact Me</a>
+                    <a href="K:\CVs file\CV-TECH_CORNELIUS_JS_KPAH.pdf" target="_blank" class="btn secondary-btn">View Resume</a>
+                </div>
+            </div>
+            
+            <div class="hero-image-area">
+                <img src="K:\My Samsung Phone\DCIM\Camera\20250430_123032.jpg" alt="Cornelius J. Kpah Professional Photo" class="profile-photo">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content-area">
+        
+        <section id="about" class="section-card">
+            <h2>About Me</h2>
+            <p>I am a highly driven and results-oriented professional with a strong foundation in Computer Information Science. My core strength lies in computer hardware administration, where I have a proven ability to achieve exceptional results in organizing, maintaining, and troubleshooting desktops, operating systems, and servers.</p>
+            <p>My dual expertise as an <b>Administrative Assistant / I.T. Director/Teacher</b> means I not only manage complex technical systems but also streamline administrative processes to improve communication and efficiency within an institution. I am currently dedicated to enhancing my expertise with ongoing study in Cyber Security.</p>
+        </section>
+
+        <section id="skills" class="section-card skills-grid">
+            <h2>My Skills</h2>
+            
+            <article class="skill-group">
+                <h3>Technical Proficiency</h3>
+                <div class="skill-item">
+                    <p>Hardware & Troubleshooting</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Microsoft/Google Office Suites</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 95%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Network Administration / Cisco</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 80%;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Web Development / HTML/CSS</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 75%;"></div></div>
+                </div>
+            </article>
+
+            <article class="skill-group">
+                <h3>Soft & Administrative Skills</h3>
+                <div class="skill-item">
+                    <p>Communication & Teamwork</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 90%; background-color: #f39c12;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Adaptability & Open-mindedness</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 85%; background-color: #f39c12;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Growth Mindset & Time-Oriented</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 90%; background-color: #f39c12;"></div></div>
+                </div>
+                <div class="skill-item">
+                    <p>Curriculum Development</p>
+                    <div class="skill-bar"><div class="skill-level" style="width: 88%; background-color: #f39c12;"></div></div>
+                </div>
+            </article>
+        </section>
+        
+        <section id="projects" class="section-card">
+            <h2>Personal Projects</h2>
+            <div class="project-container">
+                <article class="project-listing">
+                    <h3>AUTOMATED STUDENT MANAGEMENT & Grade TRACKING SYSTEM</h3>
+                    <p>An MS Excel-based student information and performance system designed to streamline management and grading solutions for academic institutions.</p>
+                    <ul>
+                        <li> Automated Grade Calculation, consolidating numerous Excel functions and formulas.</li>
+                        <li> Student Ranking based on overall grades.</li>
+                        <li> Enrollment Data Entry Database for storing student information both remotely and offline.</li>
+                    </ul>
+                    <a href="#" class="project-link">Learn More <i class="fas fa-external-link-alt"></i></a>
+                </article>
+                </div>
+        </section>
+
+        <section id="experience" class="section-card">
+            <h2>Work Experience</h2>
+            <div class="experience-timeline">
+                
+                <article class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h4>Administrative Assistant / I.T. Director/Teacher</h4>
+                    <p class="company">Pearson International School System, Paynesville, Liberia</p>
+                    <p class="period">09/2018 - 02/2022</p>
+                    <p class="description">Streamlined administrative processes, improving operational efficiency and communication within the school. Maintained and organized all IT systems.</p>
+<div class="timeline-dot"></div>
+                    <h4>Database Facilitator / I.T. Director/Teacher</h4>
+                    <p class="company">Gonet-Academy, Paynesville, Liberia</p>
+                    <p class="period">09/2018 - 02/2022</p
+                </article>
+
+                <article class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h4>Computer Teacher</h4>
+                    <p class="company">Jones Christian Vocational Technical Institute (JCVTI), Monrovia, Liberia</p>
+                    <p class="period">02/2023 - Present</p>
+                    <p class="description">Developed and implemented engaging curricula, significantly enhancing students' learning experiences.</p>
+                </article>
+
+                <article class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h4>Computer Teacher</h4>
+                    <p class="company">AIGC - WAICT-IT Vocational Training, Monrovia, Liberia</p>
+                    <p class="period">09/2018 - 01/2019</p>
+                    <p class="description">Delivered comprehensive IT training, equipping students with essential skills for their future careers.</p>
+                </article>
+                
+            </div>
+        </section>
+
+        <section id="contact" class="section-card contact-form-area">
+            <h2>Let's Connect</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn primary-btn send-btn">Send Message</button>
+            </form>
+            <div class="contact-details">
+                <p><i class="fas fa-envelope"></i> corneliusgoslowvich@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +231880798144 / +231770370375</p>
+                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/cornelius-kpah/lr" target="_blank">LinkedIn Profile</a></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <marquee><p>&copy; 2025 Cornelius J. Kpah. All Rights Reserved.</p></marquee>
+    </footer>
+
+</body>
+</html>
